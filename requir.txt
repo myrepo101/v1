@@ -1,0 +1,70 @@
+Create a complete romantic Valentine’s Day website in a SINGLE HTML file.
+
+Requirements:
+- Everything must be inside one file (HTML + CSS inside <style> + JS inside <script>)
+- No external frameworks (no Bootstrap, no React, no CDN libraries)
+- Clean modern UI with smooth animations
+- Mobile responsive
+- Cute romantic design (pink, red, soft gradient background)
+- Must work on GitHub Pages (static hosting only)
+
+The page must include:
+
+1. Hero Section
+   - Big romantic heading
+   - Subheading with emotional love message
+   - Animated floating hearts background
+
+2. "Will You Be My Valentine?" Section
+   - YES button (when clicked shows celebration message + confetti animation)
+   - NO button (moves away when hovered)
+
+3. Memories Gallery Section
+   - 4–6 image placeholders
+   - Stylish grid layout
+   - Hover zoom effect
+
+4. Love Letter Section
+   - Typewriter animation revealing a romantic paragraph
+
+5. Reasons Why I Love You Section
+   - List of 10 cute reasons
+   - Animated cards
+
+6. Mini Love Quiz Section
+   - 3 multiple choice questions
+   - Show result score at end
+   - Cute success message
+
+7. Countdown Timer Section
+   - Countdown to next Valentine’s Day
+
+8. Background Music Toggle
+   - Play/Pause button
+   - Soft romantic music placeholder
+
+9. Surprise Secret Section
+   - Hidden button that reveals a surprise message when clicked
+
+10. Footer
+   - Romantic closing line
+   - Animated heart icon
+
+Design Instructions:
+- Use Google Fonts alternative via CSS only (no external links)
+- Use smooth CSS animations and transitions
+- Add subtle shadows and rounded corners
+- Make it feel premium and aesthetic
+- Use soft pink gradient background
+- Add floating hearts animation using CSS or JavaScript
+- Include small confetti animation without external libraries
+
+Important:
+- Do not use any external files
+- Do not require backend
+- Must work as a static page
+- Add comments in code explaining sections
+- Keep code clean and organized
+- Use placeholder images like "image1.jpg" etc.
+
+Make it romantic, playful, and impressive.

@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 Will You Be My Valentine? 💝</title>
+
+    <style>
+        /* ========== RESET & BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* ========== FLOATING HEARTS BACKGROUND ========== */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatUp 8s infinite ease-in;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            90% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========== FULL-SCREEN SECTIONS ========== */
+        .section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            z-index: 2;
+        }
+
+        .section.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ========== NAVIGATION BUTTONS ========== */
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(196, 30, 58, 0.8);
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: rgba(196, 30, 58, 1);
+            transform: scale(1.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Page indicators */
+        .page-indicators {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .page-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(196, 30, 58, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .page-dot.active {
+            background: rgba(196, 30, 58, 1);
+            transform: scale(1.3);
+        }
+
+        /* ========== SECTION 1: PROPOSAL ========== */
+        #section1 {
+            background: linear-gradient(135deg, #ffe0f0, #ffd4e8);
+        }
+
+        .proposal-content {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .proposal-content h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #c41e3a;
+            margin-bottom: 60px;
+        }
+
+        /* ========== SECTION 2: MUSIC ========== */
+        #section2 {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 25%, #ffd4e8 50%, #ffc4e1 75%, #ffb3d9 100%);
+        }
+
+        .music-content {
+            text-align: center;
+        }
+
+        .music-content h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #c41e3a;
+            margin-bottom: 40px;
+        }
+
+        .music-btn {
+            padding: 20px 50px;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            background: linear-gradient(135deg, #ffc4e1, #ff9ec7);
+            color: #4a1a2c;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .music-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ========== SECTION 3: HERO ========== */
+        #section3 {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 25%, #ffd4e8 50%, #ffc4e1 75%, #ffb3d9 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #c41e3a;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .hero-content p {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: #8b1538;
+            font-style: italic;
+        }
+
+        .button-container {
+            position: relative;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+
+        .btn {
+            padding: 20px 50px;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b9d, #c41e3a);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(196, 30, 58, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ddd, #999);
+            color: #333;
+            position: absolute;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .celebration {
+            display: none;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #c41e3a;
+            margin-top: 30px;
+            animation: bounce 0.5s;
+        }
+
+        .tamil-text {
+            margin-top: 30px;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: #8b1538;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            animation: confettiFall 3s linear;
+            z-index: 999;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========== SECTION 4: GALLERY ========== */
+        #section4 {
+            background: linear-gradient(135deg, #ffd4e8, #ffc4e1);
+        }
+
+        .gallery-content {
+            text-align: center;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .gallery-content h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #c41e3a;
+            margin-bottom: 40px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #ffc4e1, #ff9ec7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(2rem, 5vw, 4rem);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.1);
+        }
+
+        /* ========== SECTION 5: LOVE LETTER ========== */
+        #section5 {
+            background: linear-gradient(135deg, #ffc4e1, #ffb3d9);
+        }
+
+        .letter-content {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .letter-content h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #c41e3a;
+            margin-bottom: 40px;
+        }
+
+        .typewriter {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            line-height: 1.8;
+            color: #4a1a2c;
+            text-align: left;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            border-left: 5px solid #c41e3a;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        /* ========== SECTION 6: REASONS ========== */
+        #section6 {
+            background: linear-gradient(135deg, #ffb3d9, #ffa3ce);
+        }
+
+        .reasons-content {
+            text-align: center;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .reasons-content h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #c41e3a;
+            margin-bottom: 30px;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .reason-card {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.8), rgba(255, 218, 224, 0.8));
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(196, 30, 58, 0.3);
+        }
+
+        .reason-card .number {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #c41e3a;
+            font-weight: bold;
+        }
+
+        .reason-card p {
+            margin-top: 10px;
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            color: #4a1a2c;
+        }
+
+        /* ========== SECTION 7: QUIZ ========== */
+        #section7 {
+            background: linear-gradient(135deg, #ffa3ce, #ff93c3);
+        }
+
+        .quiz-content {
+            text-align: center;
+            width: 100%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .quiz-content h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #c41e3a;
+            margin-bottom: 30px;
+        }
+
+        .quiz-question {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            text-align: left;
+        }
+
+        .quiz-question h3 {
+            color: #c41e3a;
+            margin-bottom: 15px;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            padding: 12px;
+            background: white;
+            border: 2px solid #ffc4e1;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        .quiz-option:hover {
+            background: #ffc4e1;
+            transform: translateX(10px);
+        }
+
+        .quiz-submit {
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            background: linear-gradient(135deg, #ff6b9d, #c41e3a);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-submit:hover {
+            transform: scale(1.05);
+        }
+
+        .quiz-result {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.8), rgba(255, 218, 224, 0.8));
+            border-radius: 15px;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #c41e3a;
+        }
+
+        /* ========== SECTION 8: SURPRISE ========== */
+        #section8 {
+            background: linear-gradient(135deg, #ff83b8, #ff73ad);
+        }
+
+        .surprise-content {
+            text-align: center;
+            max-width: 700px;
+        }
+
+        .surprise-content h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #c41e3a;
+            margin-bottom: 40px;
+        }
+
+        .surprise-btn {
+            padding: 20px 50px;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #4a1a2c;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .surprise-message {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 237, 78, 0.3));
+            border-radius: 20px;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #c41e3a;
+            animation: bounce 0.5s;
+        }
+
+        /* ========== SECTION 9: FOOTER ========== */
+        #section9 {
+            background: linear-gradient(135deg, #ff73ad, #ff63a2);
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-content h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .footer-content p {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-heart {
+            font-size: clamp(3rem, 8vw, 5rem);
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.2);
+            }
+
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        /* ========== MOBILE RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .nav-buttons {
+                bottom: 20px;
+                gap: 15px;
+            }
+
+            .nav-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+
+            .page-indicators {
+                right: 15px;
+            }
+
+            .gallery-grid,
+            .reasons-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 10px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- ========== SECTION 1: PROPOSAL ========== -->
+    <div class="section active" id="section1">
+        <div class="proposal-content">
+            <h2>Will You Be My Valentine? 💕</h2>
+            <div class="button-container">
+                <button class="btn btn-yes" onclick="handleYes()">YES! 💖</button>
+                <button class="btn btn-no" id="noBtn" onclick="moveNoButton()">No</button>
+            </div>
+            <div class="celebration" id="celebration">
+                🎉 Yay! You made my day! I love you so much! 🎉
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="backgroundMusic" loop>
+        <source src="Unnaal-Unnaal.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ========== SECTION 2: MUSIC ========== -->
+    <div class="section" id="section2">
+        <div class="music-content">
+            <h2>Set the Mood 🎵</h2>
+            <button class="music-btn" onclick="toggleMusic()">
+                <span id="musicIcon">🔇</span> <span id="musicText">Play Music</span>
+            </button>
+            <p style="margin-top: 20px; font-style: italic; color: #8b1538;">
+                En mazhaiyum veyilum kulirum iravum unnal
+            </p>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 3: HERO ========== -->
+    <div class="section" id="section3">
+        <div class="hero-content">
+            <h1>💝 Happy Valentine's Day! 💝</h1>
+            <p>To the one who makes my heart skip a beat...</p>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 4: GALLERY ========== -->
+    <div class="section" id="section4">
+        <div class="gallery-content">
+            <h2>Our Beautiful Memories 📸</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="image/WhatsApp Image 2026-02-13 at 9.36.31 PM.jpeg" alt="Memory 1">
+                </div>
+                <div class="gallery-item"><img src="image/WhatsApp Image 2026-02-13 at 9.36.32 PM.jpeg" alt="Memory 2">
+                </div>
+                <div class="gallery-item"><img src="image/WhatsApp Image 2026-02-13 at 9.36.32 PM-2.jpeg"
+                        alt="Memory 3"></div>
+                <div class="gallery-item"><img src="image/WhatsApp Image 2026-02-13 at 9.36.36 PM.jpeg" alt="Memory 4">
+                </div>
+                <div class="gallery-item"><img src="image/WhatsApp Image 2026-02-13 at 9.36.37 PM.jpeg" alt="Memory 5">
+                </div>
+                <div class="gallery-item"><img src="image/WhatsApp Image 2026-02-13 at 9.36.40 PM.jpeg" alt="Memory 6">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 5: LOVE LETTER ========== -->
+    <div class="section" id="section5">
+        <div class="letter-content">
+            <h2>A Letter From My Heart 💌</h2>
+            <div class="typewriter">
+                <p id="typewriterText"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 6: REASONS ========== -->
+    <div class="section" id="section6">
+        <div class="reasons-content">
+            <h2>10 Reasons Why I Love You 💗</h2>
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <div class="number">1</div>
+                    <p>Your smile lights up my entire world</p>
+                </div>
+                <div class="reason-card">
+                    <div class="number">2</div>
+                    <p>You make every day an adventure</p>
+                </div>
+                <div class="reason-card">
+                    <div class="number">3</div>
+                    <p>Your kindness knows no bounds</p>
+                </div>
+                <div class="reason-card">
+                    <div class="number">4</div>
+                    <p>You understand me like no one else</p>
+                </div>
+                <div class="reason-card">
+                    <div class="number">5</div>
+                    <p>Your laugh is my favorite sound</p>
+                </div>
+                <div class="reason-card">
+                    <div class="number">6</div>
+                    <p>You inspire me to be better every day</p>
+                </div>
+                <div class="reason-card">
+                    <div class="number">7</div>
+                    <p>Your hugs feel like home</p>
+                </div>
+                <div class="reason-card">
+                    <div class="number">8</div>
+                    <p>You support my dreams unconditionally</p>
+                </div>
+                <div class="reason-card">
+                    <div class="number">9</div>
+                    <p>Every moment with you is precious</p>
+                </div>
+                <div class="reason-card">
+                    <div class="number">10</div>
+                    <p>You are my forever and always</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 7: QUIZ ========== -->
+    <div class="section" id="section7">
+        <div class="quiz-content">
+            <h2>How Well Do You Know Us? 💭</h2>
+
+            <div class="quiz-question">
+                <h3>Question 1: What's our favorite thing to do together?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="a"> Watch movies and cuddle
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="b"> Go on adventures
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q1" value="c"> Cook together
+                    </label>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Question 2: What's my love language?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="a"> Quality time
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="b"> Physical touch
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q2" value="c"> Words of affirmation
+                    </label>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <h3>Question 3: What makes our relationship special?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="a"> We laugh together every day
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="b"> We communicate openly
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="q3" value="c"> All of the above!
+                    </label>
+                </div>
+            </div>
+
+            <button class="quiz-submit" onclick="submitQuiz()">Submit Answers</button>
+
+            <div class="quiz-result" id="quizResult"></div>
+        </div>
+    </div>
+
+
+
+    <!-- ========== SECTION 8: SURPRISE ========== -->
+    <div class="section" id="section8">
+        <div class="surprise-content">
+            <h2>Click for a Surprise! 🎁</h2>
+            <button class="surprise-btn" onclick="revealSurprise()">Click Me!</button>
+            <div class="surprise-message" id="surpriseMessage">
+                ✨ You are the best thing that ever happened to me! Every day with you is a gift.
+                I can't wait to create a million more memories with you. I love you to the moon and back! 🌙💫
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 9: FOOTER ========== -->
+    <div class="section" id="section9">
+        <div class="footer-content">
+            <h2>Forever and Always 💕</h2>
+            <p>My Valentine</p>
+            <div class="footer-heart">❤️</div>
+            <p style="margin-top: 30px; font-size: 1.2rem;">Made with love, just for you</p>
+        </div>
+    </div>
+
+    <!-- ========== NAVIGATION ========== -->
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" onclick="previousSection()">←</button>
+        <button class="nav-btn" id="nextBtn" onclick="nextSection()">→</button>
+    </div>
+
+    <!-- ========== PAGE INDICATORS ========== -->
+    <div class="page-indicators" id="pageIndicators"></div>
+
+    <script>
+        // ========== NAVIGATION SYSTEM ==========
+        let currentSection = 1;
+        const totalSections = 9;
+
+        function showSection(sectionNum) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show current section
+            document.getElementById('section' + sectionNum).classList.add('active');
+
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = (sectionNum === 1);
+            document.getElementById('nextBtn').disabled = (sectionNum === totalSections);
+
+            // Update page indicators
+            updatePageIndicators(sectionNum);
+
+            // Trigger typewriter on section 5 (Love Letter)
+            if (sectionNum === 5 && !window.typewriterStarted) {
+                window.typewriterStarted = true;
+                typeWriter();
+            }
+        }
+
+        function nextSection() {
+            if (currentSection < totalSections) {
+                currentSection++;
+                showSection(currentSection);
+            }
+        }
+
+        function previousSection() {
+            if (currentSection > 1) {
+                currentSection--;
+                showSection(currentSection);
+            }
+        }
+
+        function goToSection(sectionNum) {
+            currentSection = sectionNum;
+            showSection(currentSection);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                nextSection();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                previousSection();
+            }
+        });
+
+        // ========== PAGE INDICATORS ==========
+        function createPageIndicators() {
+            const container = document.getElementById('pageIndicators');
+            for (let i = 1; i <= totalSections; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'page-dot';
+                if (i === 1) dot.classList.add('active');
+                dot.onclick = () => goToSection(i);
+                container.appendChild(dot);
+            }
+        }
+
+        function updatePageIndicators(activeSection) {
+            const dots = document.querySelectorAll('.page-dot');
+            dots.forEach((dot, index) => {
+                if (index + 1 === activeSection) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // ========== FLOATING HEARTS ANIMATION ==========
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('floatingHearts');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💝', '💘'];
+
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heartsContainer.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 10000);
+            }, 500);
+        }
+
+        // ========== PROPOSAL SECTION ==========
+        let noBtnClicks = 0;
+        const positions = [
+            { left: '60%', top: '50%' },
+            { left: '30%', top: '30%' },
+            { left: '70%', top: '70%' },
+            { left: '20%', top: '60%' },
+            { left: '80%', top: '40%' },
+            { left: '40%', top: '80%' },
+            { left: '65%', top: '25%' },
+            { left: '25%', top: '75%' }
+        ];
+
+        function moveNoButton() {
+            const btn = document.getElementById('noBtn');
+            const container = document.querySelector('.button-container');
+
+            // Get next position
+            const pos = positions[noBtnClicks % positions.length];
+
+            // Apply position
+            btn.style.left = pos.left;
+            btn.style.top = pos.top;
+
+            noBtnClicks++;
+        }
+
+        function handleYes() {
+            document.getElementById('celebration').style.display = 'block';
+            document.getElementById('noBtn').style.display = 'none';
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#c41e3a', '#ffc4e1', '#ff9ec7', '#ffd700'];
+            const confettiCount = 100;
+
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '0';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 30);
+            }
+        }
+
+        // ========== TYPEWRITER EFFECT ==========
+        function typeWriter() {
+            const text = "My dearest Valentine, from the moment I met you, my life changed forever. You bring joy to my darkest days and make the good days even brighter. Your love is the greatest gift I've ever received. Thank you for being you, for loving me, and for making every moment magical. I promise to cherish you today and always. You are my everything. ❤️";
+            const element = document.getElementById('typewriterText');
+            let index = 0;
+
+            function type() {
+                if (index < text.length) {
+                    element.textContent += text.charAt(index);
+                    index++;
+                    setTimeout(type, 50);
+                }
+            }
+
+            type();
+        }
+
+        // ========== QUIZ SECTION ==========
+        function submitQuiz() {
+            const answers = {
+                q1: document.querySelector('input[name="q1"]:checked'),
+                q2: document.querySelector('input[name="q2"]:checked'),
+                q3: document.querySelector('input[name="q3"]:checked')
+            };
+
+            let score = 0;
+            let total = 3;
+
+            if (answers.q1) score++;
+            if (answers.q2) score++;
+            if (answers.q3) score++;
+
+            const resultDiv = document.getElementById('quizResult');
+            resultDiv.style.display = 'block';
+
+            if (score === total) {
+                resultDiv.innerHTML = `🎉 Perfect Score: ${score}/${total}! You know us so well! Our love is truly special! 💕`;
+            } else if (score >= 2) {
+                resultDiv.innerHTML = `💖 Great Job: ${score}/${total}! You're amazing! Every answer shows how much you care! 🌟`;
+            } else {
+                resultDiv.innerHTML = `💗 Score: ${score}/${total}. But hey, what matters is that we're together! Love you! 😊`;
+            }
+        }
+
+
+        // ========== MUSIC TOGGLE ==========
+        let musicPlaying = false;
+        function toggleMusic() {
+            const audio = document.getElementById('backgroundMusic');
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+
+            if (musicPlaying) {
+                audio.pause();
+                icon.textContent = '🔇';
+                text.textContent = 'Play Music';
+                musicPlaying = false;
+            } else {
+                audio.play();
+                icon.textContent = '🔊';
+                text.textContent = 'Pause Music';
+                musicPlaying = true;
+            }
+        }
+
+        // ========== SURPRISE SECTION ==========
+        function revealSurprise() {
+            const message = document.getElementById('surpriseMessage');
+            message.style.display = 'block';
+        }
+
+        // ========== INITIALIZE ON PAGE LOAD ==========
+        window.onload = function () {
+            createFloatingHearts();
+            createPageIndicators();
+            showSection(1);
+        };
+    </script>
+</body>
+
+</html>
